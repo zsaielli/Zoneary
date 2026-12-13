@@ -27,7 +27,7 @@
 <meta name="twitter:image" content="https://zoneary.com/assets/sentinel/v2.26.1205/dashboard.webp" />
 <link rel="stylesheet" href="../css/fonts.css" />
 <link rel="stylesheet" href="../css/styles.css?v=4c4c7bcd" />
-<link rel="stylesheet" href="sentinel.css?v=30e48949" />
+<link rel="stylesheet" href="sentinel.css?v=d151dd57" />
 <!-- Structured data -->
 <script type="application/ld+json">
 {
@@ -38,8 +38,9 @@
   "alternateName": "Zoneary Sentinel",
   "applicationCategory": "HomeApplication",
   "applicationSubCategory": "Home Awareness & Automation",
+  "operatingSystem": "64-bit Linux on Raspberry Pi (Raspberry Pi 4 or newer recommended)",
   "url": "https://zoneary.com/sentinel/",
-  "description": "Sentinel is Zoneary's local-first home awareness and automation dashboard. It brings door and window sensors, garage doors, environmental sensors and cameras into one browser-based dashboard, and is designed to reuse the wiring and contacts of an existing wired alarm system rather than replacing them, with a Konnected board replacing the old alarm control panel. Developed around a Konnected-based installation and open home-automation principles. Licensed as a one-time $99 perpetual license, with no recurring subscription. An active development project.",
+  "description": "Sentinel is Zoneary's local-first home awareness and automation dashboard. It brings door and window sensors, garage doors, environmental sensors and cameras into one browser-based dashboard, and reuses the wiring and contacts of an existing wired alarm system rather than replacing them, with a Konnected board replacing the old alarm control panel. Developed around a Konnected-based installation and open home-automation principles. Licensed as a one-time $99 perpetual license, with no recurring subscription. An active development project.",
   "featureList": [
     "Local-first home awareness and automation dashboard",
     "Door, window and motion zone status, reusing existing wired alarm sensors",
@@ -49,6 +50,7 @@
     "Garage door status, open-duration timer and control on supported hardware",
     "Live camera viewing",
     "Standard and ALPINE dashboard themes",
+    "Runs on a Raspberry Pi on the home network (Raspberry Pi 4 or newer recommended)",
     "Responsive browser-based dashboard for phone, tablet and desktop",
     "One-time $99 perpetual license, no recurring subscription",
     "No per-sensor licensing"
@@ -131,7 +133,7 @@
 
 <!-- ============ CURRENT vs PLANNED BOUNDARY ============ -->
 <div class="wrap">
-  <p class="prelaunch" style="max-width:880px;margin:0 auto">Sentinel is an active development project built from a working home installation. Pricing is published below; platform support and compatibility details will follow before release.</p>
+  <p class="prelaunch" style="max-width:880px;margin:0 auto">Sentinel is an active development project built from a working home installation. Pricing and the recommended Raspberry Pi host are published below; a full supported-device list will follow before release.</p>
 </div>
 
 <!-- ============ WHY / BEFORE-AFTER ============ -->
@@ -140,7 +142,7 @@
     <div class="sn-head">
       <span class="eyebrow sn-eb"><i></i>The transformation</span>
       <h2>From <span style="color:var(--sn-red)">this.</span> To <span class="sn-warm">this.</span></h2>
-      <p>The home you already own deserves better than a beige plastic box with a 4-line LCD. Sentinel is designed to bring compatible existing equipment into one clean dashboard — without replacing what still works.</p>
+      <p>The home you already own deserves better than a beige plastic box with a 4-line LCD. Sentinel brings compatible existing equipment into one clean dashboard — without replacing what still works.</p>
     </div>
     <div class="sn-compare reveal">
       <!-- BEFORE -->
@@ -181,14 +183,14 @@
     <div class="sn-head">
       <span class="eyebrow sn-eb"><i></i>The process</span>
       <h2>Four steps. One beautiful upgrade.</h2>
-      <p>Sentinel is designed to work with compatible equipment you already have, so a typical retrofit avoids new cable runs. Final installation requirements will be published before release.</p>
+      <p>Sentinel works with the compatible equipment you already have, so a typical retrofit avoids new cable runs.</p>
     </div>
     <div class="sn-steps reveal">
       <div class="sn-step">
         <div class="sn-step-num">01</div>
         <div class="sn-ico"><svg viewBox="0 0 26 26" fill="none"><path d="M13 2.5L3.5 7.5V14C3.5 19.2 7.8 24 13 25.5C18.2 24 22.5 19.2 22.5 14V7.5L13 2.5Z" stroke-width="1.5" fill="rgba(0,230,118,.08)"/><path d="M9.5 13l2.5 2.5 4.5-4.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Designed to reuse your wiring.</h3>
-        <p>Compatible door sensors, window contacts, motion detectors, sirens and buzzers are designed to stay connected — reusing wiring already in your walls instead of replacing the whole system.</p>
+        <h3>Keep your existing sensors.</h3>
+        <p>Compatible door sensors, window contacts and motion detectors stay connected, reusing the wiring already in your walls instead of replacing the whole system. Compatible sirens and buzzers are designed to stay in place too.</p>
       </div>
       <div class="sn-step">
         <div class="sn-step-num">02</div>
@@ -199,14 +201,14 @@
       <div class="sn-step">
         <div class="sn-step-num">03</div>
         <div class="sn-ico"><svg viewBox="0 0 26 26" fill="none"><rect x="4" y="6" width="18" height="14" rx="2" stroke-width="1.5"/><circle cx="13" cy="13" r="3" stroke-width="1.5"/><path d="M4 10h3M19 10h3M4 16h3M19 16h3" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-        <h3>Install Sentinel on hardware you own.</h3>
-        <p>Sentinel is designed to run on supported user-owned hardware, kept on quietly in the background. A guided DIY setup is planned, and final platform support will be published before release.</p>
+        <h3>Install Sentinel on a Raspberry Pi.</h3>
+        <p>Sentinel runs on a compact, energy-efficient Raspberry Pi, quietly working in the background on your home network. A Raspberry Pi 4 or newer is recommended. No dedicated display is required for the Sentinel host — simply access your dashboard from a browser on your preferred device.</p>
       </div>
       <div class="sn-step">
         <div class="sn-step-num">04</div>
         <div class="sn-ico"><svg viewBox="0 0 26 26" fill="none"><rect x="2" y="4.5" width="22" height="15" rx="2" stroke-width="1.5"/><path d="M9 20.5H17M13 19.5V20.5" stroke-width="1.5" stroke-linecap="round"/><circle cx="19" cy="8" r="3" stroke-width="1.3"/></svg></div>
         <h3>Mount your display. Access on your network.</h3>
-        <p>Mount a wall tablet where the old keypad was, and open Sentinel from a browser on your local network. Remote-access options and supported browsers will be published before release.</p>
+        <p>Mount a wall tablet where the old keypad was, and open Sentinel from a browser on your local network. Remote-access options will be published before release.</p>
       </div>
     </div>
   </div>
@@ -224,7 +226,7 @@
       <div class="sn-keep-card reveal">
         <div class="sn-ico"><svg viewBox="0 0 28 28" fill="none"><rect x="4" y="7" width="7" height="11" rx="1.5" stroke-width="1.5"/><rect x="17" y="7" width="7" height="11" rx="1.5" stroke-width="1.5"/><path d="M11 12.5H17" stroke-width="1.5" stroke-linecap="round"/></svg></div>
         <h3>Door &amp; Window Sensors</h3>
-        <p>Compatible entry-point contacts are designed to keep working — with named feedback on your dashboard.</p>
+        <p>Compatible entry-point contacts keep working — with named feedback on your dashboard.</p>
       </div>
       <div class="sn-keep-card reveal reveal-delay-1">
         <div class="sn-ico"><svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="11" r="5" stroke-width="1.5"/><path d="M8 24c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke-width="1.5" stroke-linecap="round"/><path d="M20 8a8 8 0 010 6" stroke-width="1.5" stroke-linecap="round"/></svg></div>
@@ -239,7 +241,7 @@
       <div class="sn-keep-card reveal reveal-delay-3">
         <div class="sn-ico"><svg viewBox="0 0 28 28" fill="none"><path d="M5 14c0-5 4.5-9 9-9s9 4 9 9c0 2.8-1.2 5.2-3 7H8c-1.8-1.8-3-4.2-3-7z" stroke-width="1.5"/><path d="M11 24h6" stroke-width="1.5" stroke-linecap="round"/><path d="M14 9v5l3 2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <h3>Existing Wiring</h3>
-        <p>Designed to reuse compatible wiring already in your walls rather than pulling new runs.</p>
+        <p>Reuses compatible wiring already in your walls rather than pulling new runs.</p>
       </div>
     </div>
   </div>
@@ -431,12 +433,12 @@
       <div class="sn-feature reveal">
         <div class="sn-ico"><svg viewBox="0 0 34 34" fill="none"><path d="M17 3L4 9.5V17C4 24.3 10 30.8 17 32.5C24 30.8 30 24.3 30 17V9.5L17 3Z" stroke-width="1.5" fill="rgba(0,230,118,.07)"/><path d="M12 17l3.5 3.5 6.5-6.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <h3>Your home. Your data.</h3>
-        <p>Sentinel runs on your own network, so security-system data stays in your home. It is designed to keep working when the internet is down, and was developed around a Konnected-based installation and open home-automation principles.</p>
+        <p>Sentinel runs on your own network, so connected home data stays in your home. It is designed to keep working when the internet is down, and was developed around a Konnected-based installation and open home-automation principles.</p>
       </div>
       <div class="sn-feature reveal reveal-delay-1">
         <div class="sn-ico"><svg viewBox="0 0 34 34" fill="none"><rect x="4" y="8" width="26" height="18" rx="2.5" stroke-width="1.5"/><path d="M12 26v3M22 26v3M10 30h14" stroke-width="1.5" stroke-linecap="round"/><circle cx="17" cy="17" r="3" stroke-width="1.5"/></svg></div>
         <h3>Browser-based dashboard.</h3>
-        <p>The dashboard is browser-based, so it is designed to open on a wall tablet or a desktop. Supported browsers and devices will be published before release.</p>
+        <p>The dashboard is browser-based, so it opens on a wall tablet, a phone or a desktop — nothing to install on the devices you use to view it.</p>
       </div>
       <div class="sn-feature reveal reveal-delay-2">
         <div class="sn-ico"><svg viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="13" stroke-width="1.5"/><path d="M17 10v7l4.5 2.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -468,25 +470,32 @@
     <div class="sn-head">
       <span class="eyebrow sn-eb"><i></i>The architecture</span>
       <h2>Runs on the hardware you own.</h2>
-      <p>Sentinel is designed to run on supported user-owned hardware, kept on quietly on your network, with the dashboard opened from a browser in the house. Compatibility details will be published before release.</p>
+      <p>Sentinel runs on a Raspberry Pi that stays on quietly on your home network. You open its dashboard from a browser on the phones, tablets and computers already in your home — Sentinel itself is never installed on them.</p>
     </div>
     <div class="sn-hub reveal">
       <div class="sn-ico"><svg viewBox="0 0 30 30" fill="none"><rect x="3" y="8" width="24" height="14" rx="2.5" stroke-width="1.5"/><circle cx="8" cy="15" r="1.5" fill="var(--sn)" stroke="none"/><circle cx="13" cy="15" r="1.5" fill="rgba(0,230,118,.4)" stroke="none"/><path d="M18 13h6M18 15h4M18 17h5" stroke-width="1.2" stroke-linecap="round"/></svg></div>
       <div>
-        <h3>Guided DIY setup is planned</h3>
-        <p>A guided setup flow is planned to walk through installation and pointing Sentinel at your network. <span class="sn-hl">Setup requirements will be published before release.</span></p>
+        <h3>Sentinel host</h3>
+        <p>The always-on computer Sentinel runs on.</p>
+        <ul class="sn-checks good sn-host-list">
+          <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Raspberry Pi 4 or newer recommended</li>
+          <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Supported 64-bit Linux environment</li>
+          <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Always-on operation</li>
+          <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Ethernet connection recommended</li>
+        </ul>
+        <p>The Sentinel host does not require a dedicated monitor, keyboard or mouse during normal operation. Sentinel has also run on a Raspberry Pi 3 B during development. <span class="sn-hl">A guided setup flow is planned.</span></p>
       </div>
     </div>
-    <div class="sn-devices-label">Devices used during development — compatibility details will be published before release</div>
+    <div class="sn-devices-label">Access your dashboard</div>
     <div class="sn-devices reveal">
       <div class="sn-pill"><svg viewBox="0 0 22 22" fill="none"><rect x="5.5" y="2" width="11" height="18" rx="2" stroke-width="1.4"/><circle cx="11" cy="17.5" r="1" fill="var(--sn-cyan)" stroke="none"/></svg><span>iPad</span></div>
-      <div class="sn-pill"><svg viewBox="0 0 22 22" fill="none"><rect x="2" y="4" width="18" height="14" rx="2" stroke-width="1.4"/><circle cx="11" cy="11" r="2" stroke-width="1.3"/></svg><span>Android Tablet</span></div>
+      <div class="sn-pill"><svg viewBox="0 0 22 22" fill="none"><rect x="2" y="4" width="18" height="14" rx="2" stroke-width="1.4"/><circle cx="11" cy="11" r="2" stroke-width="1.3"/></svg><span>Android tablet</span></div>
       <div class="sn-pill"><svg viewBox="0 0 22 22" fill="none"><rect x="2" y="3" width="18" height="13" rx="1.5" stroke-width="1.4"/><path d="M7 19h8M11 16v3" stroke-width="1.4" stroke-linecap="round"/></svg><span>Windows PC</span></div>
       <div class="sn-pill"><svg viewBox="0 0 22 22" fill="none"><rect x="2" y="3" width="18" height="13" rx="1.5" stroke-width="1.4"/><path d="M7 19h8M11 16v3" stroke-width="1.4" stroke-linecap="round"/><circle cx="11" cy="9.5" r="1.2" fill="var(--sn-cyan)" stroke="none"/></svg><span>Mac</span></div>
-      <div class="sn-pill"><svg viewBox="0 0 22 22" fill="none"><rect x="3" y="2" width="10" height="16" rx="1.5" stroke-width="1.4"/><path d="M16.5 7.5H18.5a1 1 0 011 1v5a1 1 0 01-1 1H16.5" stroke-width="1.4" stroke-linecap="round"/></svg><span>Amazon Fire</span></div>
-      <div class="sn-pill"><svg viewBox="0 0 22 22" fill="none"><rect x="5.5" y="2" width="11" height="18" rx="2" stroke-width="1.4"/><rect x="8" y="4" width="6" height="3" rx="0.5" stroke-width="1.1"/></svg><span>Any Phone</span></div>
+      <div class="sn-pill"><svg viewBox="0 0 22 22" fill="none"><rect x="3" y="2" width="10" height="16" rx="1.5" stroke-width="1.4"/><path d="M16.5 7.5H18.5a1 1 0 011 1v5a1 1 0 01-1 1H16.5" stroke-width="1.4" stroke-linecap="round"/></svg><span>Amazon Fire tablet</span></div>
+      <div class="sn-pill"><svg viewBox="0 0 22 22" fill="none"><rect x="5.5" y="2" width="11" height="18" rx="2" stroke-width="1.4"/><rect x="8" y="4" width="6" height="3" rx="0.5" stroke-width="1.1"/></svg><span>Compatible smartphones</span></div>
     </div>
-    <p class="sn-demo-note" style="margin-top:26px">Developed around a Konnected-based home installation and open home-automation principles. Sentinel also connects to supported ESPHome-based devices over your local network, such as the Konnected garage door opener. ESPHome runs on a very wide range of hardware, and Sentinel integrates only the devices on its supported list — not every ESPHome device. Home Assistant, Konnected, ESPHome and Kentix are third-party products, referenced for compatibility context only. A tested platform and integration matrix will be published before release.</p>
+    <p class="sn-demo-note" style="margin-top:26px">Developed around a Konnected-based home installation and open home-automation principles. Sentinel also connects to supported ESPHome-based devices over your local network, such as the Konnected garage door opener. ESPHome runs on a very wide range of hardware, and Sentinel integrates only the devices on its supported list — not every ESPHome device. Home Assistant, Konnected, ESPHome and Kentix are third-party products, referenced for compatibility context only. A full supported-device list will be published before release.</p>
   </div>
 </section>
 
@@ -520,7 +529,7 @@
         <a class="btn btn-sn btn-lg" href="../contact/?product=Sentinel" style="justify-content:center">Join Sentinel Early Access</a>
       </div>
     </div>
-    <p class="sn-demo-note" style="margin-top:32px">Sentinel is a single edition: a $99 perpetual license with no recurring subscription. A license activates one Sentinel system at a time; replacing or migrating a system is supported. Paid licenses are covered by a <a class="inline" href="../terms.html#refunds">30-day refund</a>, available upon license deactivation. Sentinel remains in active development — platform support and compatibility details will be published before release. Your Sentinel data stays in your home.</p>
+    <p class="sn-demo-note" style="margin-top:32px">Sentinel is a single edition: a $99 perpetual license with no recurring subscription. A license activates one Sentinel system at a time; replacing or migrating a system is supported. Paid licenses are covered by a <a class="inline" href="../terms.html#refunds">30-day refund</a>, available upon license deactivation. Sentinel remains in active development — a full supported-device list will be published before release. Your Sentinel data stays in your home.</p>
   </div>
 </section>
 
@@ -530,7 +539,7 @@
     <div class="sn-head">
       <span class="eyebrow sn-eb"><i></i>Recommended hardware</span>
       <h2>Great hardware. <span class="sn-warm">We just don't sell it.</span></h2>
-      <p>Sentinel is designed to run on gear you may already have. Where you do need a part, we'll point to ones we've used — buy them wherever you like. We recommend hardware; we don't sell it.</p>
+      <p>Sentinel runs on a Raspberry Pi and works with compatible equipment you may already have. Where you do need a part, we'll point to ones we've used — buy them wherever you like. We recommend hardware; we don't sell it.</p>
     </div>
     <div class="sn-hardware reveal">
       <div class="sn-hw-card">
@@ -542,9 +551,9 @@
       </div>
       <div class="sn-hw-card">
         <div class="sn-ico"><svg viewBox="0 0 26 26" fill="none"><rect x="4" y="6" width="18" height="14" rx="2" stroke-width="1.5"/><circle cx="13" cy="13" r="3" stroke-width="1.5"/><path d="M4 10h3M19 10h3M4 16h3M19 16h3" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-        <span class="sn-hw-tag">Compatible host</span>
-        <h3>Raspberry Pi, NUC or Mini PC</h3>
-        <p>Hardware used during development includes small always-on computers such as a Raspberry Pi or mini PC. A supported-hardware list will be published before release.</p>
+        <span class="sn-hw-tag">Recommended host</span>
+        <h3>Raspberry Pi</h3>
+        <p><b>Raspberry Pi 4 or newer recommended.</b> A compact, low-power computer that runs Sentinel around the clock on your home network. Access your dashboard from a compatible phone, tablet or computer without dedicating a display to the Sentinel host.</p>
         <span class="sn-hw-state">Used in development</span>
       </div>
       <div class="sn-hw-card">

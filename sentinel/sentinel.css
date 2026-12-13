@@ -161,6 +161,8 @@
 .sn-hub .sn-ico{flex:none;width:54px;height:54px;margin:0}
 .sn-hub h3{font-family:var(--disp);font-weight:600;font-size:17px;margin-bottom:8px}
 .sn-hub p{font-size:14px;color:var(--muted);line-height:1.62}
+.sn-hub .sn-host-list{max-width:none;margin:12px 0 14px}
+.sn-hw-card p b{color:var(--ink);font-weight:600}
 .sn-devices-label{text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase;margin-bottom:22px}
 .sn-devices{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .sn-pill{display:flex;align-items:center;gap:11px;padding:12px 22px;border-radius:100px;background:var(--panel);
