@@ -8,8 +8,8 @@
   try { history.scrollRestoration = 'manual'; } catch (e) {}
   if (!location.hash) { window.scrollTo(0, 0); }
 </script>
-<title>Sentinel — Home Security Control | Zoneary</title>
-<meta name="description" content="Sentinel is local-first home security control, developed around a Konnected-based home installation and open home-automation principles. An active development project. Founder Edition is $99 through December 31, 2026 ($149 regular), with no per-sensor licensing." />
+<title>Sentinel — Home Awareness &amp; Automation | Zoneary</title>
+<meta name="description" content="Sentinel is a local-first home awareness and automation dashboard: doors, windows, garage doors, environmental sensors and cameras in one view, reusing the alarm wiring you already have. An active development project. A $99 perpetual license — one-time purchase, no subscription, no per-sensor licensing." />
 <link rel="canonical" href="https://zoneary.com/sentinel/" />
 <link rel="icon" type="image/png" href="img/sentinel_shield_128.png" />
 <link rel="apple-touch-icon" href="img/sentinel_shield_128.png" />
@@ -17,17 +17,17 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Zoneary" />
 <meta property="og:url" content="https://zoneary.com/sentinel/" />
-<meta property="og:title" content="Sentinel | Home Security Control by Zoneary" />
-<meta property="og:description" content="Local-first home security control, designed to reuse compatible wiring and sensors. An active development project. Part of the Zoneary ecosystem." />
-<meta property="og:image" content="https://zoneary.com/assets/sentinel/sentinel_dashboard.webp" />
+<meta property="og:title" content="Sentinel | Home Awareness &amp; Automation by Zoneary" />
+<meta property="og:description" content="Doors, windows, garage doors, environmental sensors and cameras in one local-first dashboard. An active development project. Part of the Zoneary ecosystem." />
+<meta property="og:image" content="https://zoneary.com/assets/sentinel/v2.26.1205/dashboard.webp" />
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Sentinel | Home Security Control by Zoneary" />
-<meta name="twitter:description" content="Local-first home security control, designed to reuse compatible wiring and sensors. In development. Part of the Zoneary ecosystem." />
-<meta name="twitter:image" content="https://zoneary.com/assets/sentinel/sentinel_dashboard.webp" />
+<meta name="twitter:title" content="Sentinel | Home Awareness &amp; Automation by Zoneary" />
+<meta name="twitter:description" content="Doors, windows, garage doors, environmental sensors and cameras in one local-first dashboard. In development. Part of the Zoneary ecosystem." />
+<meta name="twitter:image" content="https://zoneary.com/assets/sentinel/v2.26.1205/dashboard.webp" />
 <link rel="stylesheet" href="../css/fonts.css" />
 <link rel="stylesheet" href="../css/styles.css?v=4c4c7bcd" />
-<link rel="stylesheet" href="sentinel.css" />
+<link rel="stylesheet" href="sentinel.css?v=30e48949" />
 <!-- Structured data -->
 <script type="application/ld+json">
 {
@@ -36,15 +36,21 @@
   "@id": "https://zoneary.com/sentinel/#software",
   "name": "Sentinel",
   "alternateName": "Zoneary Sentinel",
-  "applicationCategory": "SecurityApplication",
-  "applicationSubCategory": "Home Security Control",
+  "applicationCategory": "HomeApplication",
+  "applicationSubCategory": "Home Awareness & Automation",
   "url": "https://zoneary.com/sentinel/",
-  "description": "Sentinel is Zoneary's local-first home security control software, developed around a Konnected-based installation and open home-automation principles. It is designed to reuse the wiring, door and window contacts, motion detectors and sirens of an existing wired alarm system rather than replacing them. An active development project.",
+  "description": "Sentinel is Zoneary's local-first home awareness and automation dashboard. It brings door and window sensors, garage doors, environmental sensors and cameras into one browser-based dashboard, and is designed to reuse the wiring and contacts of an existing wired alarm system rather than replacing them. Developed around a Konnected-based installation and open home-automation principles. Licensed as a one-time $99 perpetual license, with no recurring subscription. An active development project.",
   "featureList": [
-    "Local-first home security control",
-    "Designed to reuse existing wired alarm sensors and wiring",
-    "Konnected-based installation",
-    "Zone and entry-point status dashboard",
+    "Local-first home awareness and automation dashboard",
+    "Door, window and motion zone status, reusing existing wired alarm sensors",
+    "Open-duration monitoring for supported doors, windows and garage doors",
+    "Supported ESPHome-based device integrations over the local network",
+    "Environmental monitoring with the Kentix MultiSensor",
+    "Garage door status, open-duration timer and control on supported hardware",
+    "Live camera viewing",
+    "Standard and ALPINE dashboard themes",
+    "Responsive browser-based dashboard for phone, tablet and desktop",
+    "One-time $99 perpetual license, no recurring subscription",
     "No per-sensor licensing"
   ],
   "publisher": { "@id": "https://zoneary.com/#organization" }
@@ -74,8 +80,8 @@
   <nav class="nav-links" aria-label="Sentinel">
     <a href="#how">How it works</a>
     <a href="#demo">Live demo</a>
+    <a href="#capabilities">Capabilities</a>
     <a href="#pricing">Pricing</a>
-    <a href="#features">Features</a>
   </nav>
   <div class="nav-right">
     <a class="nav-ghost" href="../#ecosystem">← The Zoneary ecosystem</a>
@@ -95,7 +101,7 @@
       <div class="sn-hero-content">
         <div class="sn-hero-brand"><img src="../assets/brand/sentinel_lockup.webp" alt="Sentinel — old wiring, new intelligence" /></div>
         <h1><span class="sn-steel">Old wiring.</span><br><span class="sn-warm">New intelligence.</span></h1>
-        <p class="sn-hero-body">Sentinel is local-first home security control that runs in your own home. It is designed to reuse compatible sensors, wiring and panels and bring them into one dashboard you actually enjoy using — developed around a Konnected-based home installation and open home-automation principles.</p>
+        <p class="sn-hero-body">Sentinel is a local-first home awareness and automation dashboard that runs in your own home. It brings doors, windows, garage doors, environmental sensors and cameras into one view you actually enjoy using — reusing the compatible alarm sensors and wiring you already have.</p>
         <div class="sn-hero-actions">
           <a class="btn btn-sn btn-lg" href="../contact/?product=Sentinel">Join Sentinel Early Access <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn-ghost btn-lg" href="#demo">See the live demo</a>
@@ -114,7 +120,7 @@
               <span class="aw-title"><img src="../assets/brand/sentinel_shield.png" alt="" /> sentinel · control center</span>
               <span class="aw-live"><i></i>LIVE</span>
             </div>
-            <div class="aw-media"><img src="../assets/sentinel/sentinel_dashboard.webp" alt="Sentinel control center — all zones secure, system ready" width="2650" height="1716" /></div>
+            <div class="aw-media"><button class="sn-zoom" type="button" aria-label="Enlarge the Sentinel dashboard screenshot"><img src="../assets/sentinel/v2.26.1205/dashboard.webp" alt="Sentinel dashboard: seven entry points and six windows, all secure, beside live readings from two environmental sensors" width="1446" height="802" /></button></div>
           </figure>
           <div class="sn-screen-badge"><span class="sn-badge-dot"></span>System Ready</div>
         </div>
@@ -125,7 +131,7 @@
 
 <!-- ============ CURRENT vs PLANNED BOUNDARY ============ -->
 <div class="wrap">
-  <p class="prelaunch" style="max-width:880px;margin:0 auto">Sentinel is an active development project built from a working home installation. Founder pricing is published below; platform support and compatibility details will follow before release.</p>
+  <p class="prelaunch" style="max-width:880px;margin:0 auto">Sentinel is an active development project built from a working home installation. Pricing is published below; platform support and compatibility details will follow before release.</p>
 </div>
 
 <!-- ============ WHY / BEFORE-AFTER ============ -->
@@ -155,13 +161,13 @@
       <!-- AFTER -->
       <div class="sn-side sn-side-after">
         <span class="sn-tag sn-tag-after">After</span>
-        <div class="sn-shot"><img src="../assets/sentinel/sentinel_dashboard.webp" alt="The Sentinel control center, after" width="2650" height="1716" /></div>
+        <div class="sn-shot"><button class="sn-zoom" type="button" aria-label="Enlarge the Sentinel dashboard screenshot"><img src="../assets/sentinel/v2.26.1205/dashboard.webp" alt="The Sentinel dashboard, after: named zones and environmental readings on one screen" width="1446" height="802" loading="lazy" /></button></div>
         <h3>Sentinel Control Center</h3>
-        <p>A full-colour dashboard on a wall tablet — named zones and sensor state at a glance. Designed to be worth leaving on permanent display.</p>
+        <p>A full-colour dashboard on a wall tablet — named zones, garage status and environmental readings at a glance. Designed to be worth leaving on permanent display.</p>
         <ul class="sn-checks good">
           <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Live status — every zone named</li>
           <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Full timestamped event log</li>
-          <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Beautiful on any wall</li>
+          <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Garage and environment on the same screen</li>
           <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Browser-based dashboard</li>
         </ul>
       </div>
@@ -244,8 +250,27 @@
   <div class="wrap">
     <div class="sn-head">
       <span class="eyebrow sn-eb"><i></i>Meet Sentinel</span>
-      <h2>Your home security <span class="sn-warm">control center.</span></h2>
-      <p>Built for clarity and calm — named zones, colour-coded state. This is the interface from the working Sentinel home installation, running right here.</p>
+      <h2>Your home. Connected.<br><span class="sn-warm">At a glance.</span></h2>
+      <p>Doors, windows, garage doors, environmental sensors and cameras. One beautifully integrated, local-first dashboard.</p>
+    </div>
+
+    <!-- animated promo Short — click-to-play, nothing loads from YouTube until pressed -->
+    <div class="sn-intro reveal">
+      <button class="sn-video sn-video-lg" type="button" data-yt="JN70NcnoRTE" data-title="Still Using That Old Alarm Keypad? Meet Sentinel." aria-label="Play video: Still Using That Old Alarm Keypad? Meet Sentinel.">
+        <img src="../assets/sentinel/video/meet-sentinel.webp" alt="" width="540" height="960" loading="lazy" />
+        <span class="sn-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+      </button>
+      <div class="sn-intro-copy">
+        <span class="sn-label">Video · Meet Sentinel</span>
+        <h3>Still using that old alarm keypad?</h3>
+        <p>A short animated introduction to what Sentinel does with the sensors, wiring and devices you already own — and what it looks like on the wall.</p>
+        <p class="sn-video-note">Plays from YouTube in privacy-enhanced mode when you press play. Nothing loads from YouTube before that.</p>
+      </div>
+    </div>
+
+    <div class="sn-sub reveal">
+      <span class="sn-label">Interactive demo</span>
+      <p>Try the earlier Sentinel build in your browser. The current interface is shown in the screenshots on this page.</p>
     </div>
     <div class="reveal">
       <div class="sn-demo-tabs" role="tablist">
@@ -257,7 +282,140 @@
         <iframe class="sn-demo-frame" id="sentinel-frame" title="Sentinel live dashboard demo" src="demo.html?state=ready" scrolling="no" loading="lazy"></iframe>
       </div>
       <p class="sn-demo-caption" id="sentinel-caption">All zones secured. System standing by. Every entry point green.</p>
-      <p class="sn-demo-note">Sentinel development demo — an interactive build of the dashboard from the working Sentinel home installation. Not a released commercial product.</p>
+      <p class="sn-demo-note">Sentinel development demo — an interactive build of an earlier version of the dashboard. Not a released commercial product.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAPABILITIES (screens from Sentinel v2.26.1205-2) ============ -->
+<section class="pad sn-band" id="capabilities" style="border-top:1px solid var(--line-2)">
+  <div class="wrap">
+    <div class="sn-head">
+      <span class="eyebrow sn-eb"><i></i>What Sentinel brings together</span>
+      <h2>One dashboard.<br><span class="sn-warm">The whole house.</span></h2>
+      <p>Every screen below is from Sentinel running in a real home — captured as it is, not mocked up.</p>
+    </div>
+
+    <!-- HOME AWARENESS -->
+    <div class="sn-row reveal">
+      <div class="sn-row-media sn-row-media-video">
+        <button class="sn-video" type="button" data-yt="Cg-O2y8b16s" data-title="Your Home. One Clear View. | Zoneary Sentinel" aria-label="Play video: Your Home. One Clear View.">
+          <img src="../assets/sentinel/video/one-clear-view.webp" alt="" width="540" height="960" loading="lazy" />
+          <span class="sn-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+        </button>
+        <span class="sn-video-cap">Video · Your home. One clear view.</span>
+      </div>
+      <div class="sn-row-copy">
+        <span class="sn-label">Home awareness</span>
+        <h3>Every door and window. By name.</h3>
+        <p>Sentinel reads the door and window contacts already wired into your home and shows each one by its real name — with its current state, when it last changed and, while it's open, how long it has been open. No zone numbers to decode.</p>
+        <ul class="sn-checks good">
+          <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Real-time status for every entry point and window</li>
+          <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Open-duration timer for supported doors and windows</li>
+          <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Grouped into entry points and perimeter windows</li>
+          <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Read through supported Konnected and ESPHome-based hardware</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENVIRONMENT -->
+    <div class="sn-row sn-row-flip reveal" id="environment">
+      <div class="sn-row-copy">
+        <span class="sn-label">Environmental awareness</span>
+        <h3>More Than Doors and Windows.</h3>
+        <p>Bring environmental conditions into the same dashboard as your connected home devices. Monitor temperature, humidity, air quality and other supported sensor readings at a glance.</p>
+        <ul class="sn-chips" aria-label="Readings shown for each sensor">
+          <li>Temperature</li><li>Humidity</li><li>Dew point</li><li>Surface temperature</li><li>Air quality</li><li>CO level</li><li>Rate of rise</li>
+        </ul>
+        <p class="sn-small">Readings come from a supported <b>Kentix MultiSensor</b>. Each sensor carries a Normal or Warning status, so a change in conditions stands out.</p>
+        <p class="sn-fineprint">Environmental readings are for awareness. Sentinel is not a certified fire, carbon monoxide or life-safety device — keep the detectors your home requires.</p>
+      </div>
+      <figure class="sn-row-media sn-panel-shot">
+        <button class="sn-zoom" type="button" aria-label="Enlarge the environment panel screenshot"><img src="../assets/sentinel/v2.26.1205/environment.webp" alt="Sentinel environment panel: two Kentix MultiSensors showing temperature, humidity, dew point, surface temperature, CO, air quality and rate of rise; the Small Garage sensor shows a Warning for air quality" width="532" height="550" loading="lazy" /></button>
+        <figcaption>Two MultiSensors — one flagging a warning for air quality.</figcaption>
+      </figure>
+    </div>
+
+    <!-- GARAGE -->
+    <div class="sn-row reveal" id="garage">
+      <figure class="sn-row-media sn-panel-shot">
+        <div class="sn-switch" role="group" aria-label="Garage door state">
+          <button type="button" class="on" aria-pressed="true" data-target="garage-shot" data-src="../assets/sentinel/v2.26.1205/garage-closed.webp" data-w="645" data-h="378" data-alt="Sentinel garage control: Main Garage closed and secure, with Open, Stop and Close buttons" data-cap="Closed — the garage reads secure, with Open one tap away.">Closed</button>
+          <button type="button" aria-pressed="false" data-target="garage-shot" data-src="../assets/sentinel/v2.26.1205/garage-opening.webp" data-w="556" data-h="326" data-alt="Sentinel garage control: Main Garage opening, open-duration timer at 6 seconds" data-cap="Opening — the zone flips to open and the timer starts.">Opening</button>
+          <button type="button" aria-pressed="false" data-target="garage-shot" data-src="../assets/sentinel/v2.26.1205/garage-open.webp" data-w="556" data-h="326" data-alt="Sentinel garage control: Main Garage open, open-duration timer at 17 seconds" data-cap="Open — 17 seconds and counting, with Close one tap away.">Open</button>
+          <button type="button" aria-pressed="false" data-target="garage-shot" data-src="../assets/sentinel/v2.26.1205/garage-closing.webp" data-w="556" data-h="326" data-alt="Sentinel garage control: Main Garage closing, open-duration timer at 35 seconds" data-cap="Closing — the timer runs until the door is down.">Closing</button>
+        </div>
+        <button class="sn-zoom" type="button" aria-label="Enlarge the garage control screenshot"><img id="garage-shot" src="../assets/sentinel/v2.26.1205/garage-closed.webp" alt="Sentinel garage control: Main Garage closed and secure, with Open, Stop and Close buttons" width="645" height="378" loading="lazy" /></button>
+        <figcaption id="garage-shot-cap">Closed — the garage reads secure, with Open one tap away.</figcaption>
+      </figure>
+      <div class="sn-row-copy">
+        <span class="sn-label">Garage integration</span>
+        <h3>Your Garage. At Your Fingertips.</h3>
+        <p>See whether your garage door is open or closed, know how long it has been open, and control compatible garage door hardware directly from Sentinel.</p>
+        <ul class="sn-checks good">
+          <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Closed, opening, open and closing status</li>
+          <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Open, Stop and Close controls</li>
+          <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Live open-duration timer</li>
+          <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Light and lock controls on supported openers</li>
+        </ul>
+        <button class="sn-video-chip" type="button" data-yt="Kscxt3gRKpA" data-title="Did You Forget to Close the Garage? | Zoneary Sentinel" aria-label="Play video: Did You Forget to Close the Garage?">
+          <img src="../assets/sentinel/video/garage.webp" alt="" width="540" height="960" loading="lazy" />
+          <span><b>Watch</b>Did you forget to close the garage?</span>
+          <span class="sn-play sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+        </button>
+        <p class="sn-fineprint">Shown with a Konnected garage door opener. Select a state to see each screen — this is a showcase, not a live control.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MOBILE ============ -->
+<section class="pad" id="mobile">
+  <div class="wrap">
+    <div class="sn-head">
+      <span class="eyebrow sn-eb"><i></i>Phone, tablet, desktop</span>
+      <h2>Your Home<br><span class="sn-warm">Goes With You.</span></h2>
+      <p>Access Sentinel through a responsive browser-based dashboard on your phone, tablet or desktop. View connected devices, environmental conditions and supported controls from one familiar interface.</p>
+    </div>
+    <div class="sn-phones reveal">
+      <figure class="sn-phone">
+        <button class="sn-zoom" type="button" aria-label="Enlarge the mobile entry points screenshot"><img src="../assets/sentinel/v2.26.1205/mobile-home.webp" alt="Sentinel on a phone: clock, arm status and the entry points list, all secure" width="720" height="1564" loading="lazy" /></button>
+        <figcaption>Home &amp; entry points</figcaption>
+      </figure>
+      <figure class="sn-phone">
+        <button class="sn-zoom" type="button" aria-label="Enlarge the mobile environment screenshot"><img src="../assets/sentinel/v2.26.1205/mobile-environment.webp" alt="Sentinel on a phone: environment readings from two MultiSensors, one showing a warning" width="720" height="1564" loading="lazy" /></button>
+        <figcaption>Environment</figcaption>
+      </figure>
+      <figure class="sn-phone">
+        <button class="sn-zoom" type="button" aria-label="Enlarge the mobile garage control screenshot"><img src="../assets/sentinel/v2.26.1205/mobile-garage.webp" alt="Sentinel on a phone: entry points above the garage control card, with Open, Stop and Close buttons" width="720" height="1564" loading="lazy" /></button>
+        <figcaption>Garage control</figcaption>
+      </figure>
+    </div>
+    <p class="sn-demo-note" style="margin-top:26px">Sentinel runs on your home network; it is not relayed through a Zoneary cloud service. Remote-access options will be published before release.</p>
+  </div>
+</section>
+
+<!-- ============ PERSONALIZATION + CAMERAS ============ -->
+<section class="pad sn-band" id="style" style="border-top:1px solid var(--line-2)">
+  <div class="wrap">
+    <div class="sn-duo">
+      <div class="sn-duo-card reveal">
+        <span class="sn-label">Personalization</span>
+        <h3>Your Dashboard. Your Style.</h3>
+        <p>Switch the whole dashboard between the standard Sentinel look and ALPINE — a deep-green theme with a classic backlit glow.</p>
+        <div class="sn-switch" role="group" aria-label="Dashboard theme">
+          <button type="button" class="on" aria-pressed="true" data-target="theme-shot" data-src="../assets/sentinel/v2.26.1205/dashboard.webp" data-w="1446" data-h="802" data-alt="Sentinel dashboard in the standard theme">Standard</button>
+          <button type="button" aria-pressed="false" data-target="theme-shot" data-src="../assets/sentinel/v2.26.1205/dashboard-alpine.webp" data-w="1446" data-h="802" data-alt="Sentinel dashboard in the ALPINE theme: green-on-black panels, a segmented clock and the same zones and readings">ALPINE</button>
+        </div>
+        <button class="sn-zoom sn-duo-shot" type="button" aria-label="Enlarge the theme screenshot"><img id="theme-shot" src="../assets/sentinel/v2.26.1205/dashboard.webp" alt="Sentinel dashboard in the standard theme" width="1446" height="802" loading="lazy" /></button>
+      </div>
+      <!-- Camera screenshot (SN-07, night imagery) omitted pending explicit Product Owner publication approval or a daytime replacement. -->
+      <div class="sn-duo-card reveal reveal-delay-1" id="cameras">
+        <span class="sn-label">Cameras</span>
+        <h3>Live camera views, in the same dashboard.</h3>
+        <p>Open live views from compatible cameras without leaving Sentinel — a quick look at the driveway when the garage opens.</p>
+        <p class="sn-fineprint">Sentinel shows live views. Recording, playback and investigations are what <a class="inline" href="../watchtower/">Watchtower</a> is built for.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -328,7 +486,7 @@
       <div class="sn-pill"><svg viewBox="0 0 22 22" fill="none"><rect x="3" y="2" width="10" height="16" rx="1.5" stroke-width="1.4"/><path d="M16.5 7.5H18.5a1 1 0 011 1v5a1 1 0 01-1 1H16.5" stroke-width="1.4" stroke-linecap="round"/></svg><span>Amazon Fire</span></div>
       <div class="sn-pill"><svg viewBox="0 0 22 22" fill="none"><rect x="5.5" y="2" width="11" height="18" rx="2" stroke-width="1.4"/><rect x="8" y="4" width="6" height="3" rx="0.5" stroke-width="1.1"/></svg><span>Any Phone</span></div>
     </div>
-    <p class="sn-demo-note" style="margin-top:26px">Developed around a Konnected-based home installation and open home-automation principles. Home Assistant and Konnected are third-party products, referenced for compatibility context only. Zigbee and Z-Wave workflows are planned. A tested platform and integration matrix will be published before release.</p>
+    <p class="sn-demo-note" style="margin-top:26px">Developed around a Konnected-based home installation and open home-automation principles. Sentinel also connects to supported ESPHome-based devices over your local network, such as the Konnected garage door opener. ESPHome runs on a very wide range of hardware, and Sentinel integrates only the devices on its supported list — not every ESPHome device. Home Assistant, Konnected, ESPHome and Kentix are third-party products, referenced for compatibility context only. A tested platform and integration matrix will be published before release.</p>
   </div>
 </section>
 
@@ -336,23 +494,22 @@
 <section class="pad sn-band" id="pricing" style="border-top:1px solid var(--line-2)">
   <div class="wrap">
     <div class="sn-head">
-      <span class="eyebrow sn-eb"><i></i>Founder launch pricing</span>
+      <span class="eyebrow sn-eb"><i></i>Pricing</span>
       <h2>We build <span class="sn-warm">software.</span> Not hardware.</h2>
       <p>Sentinel is software you install on hardware you own. One license covers one Sentinel system — and it doesn't meter the sensors you connect to it.</p>
     </div>
 
-    <div class="sn-promo reveal"><i></i>Early adopter pricing — through December 31, 2026</div>
-
     <div class="sn-pricing reveal">
       <div class="sn-tier featured">
-        <div class="sn-tier-flag">FOUNDER EDITION</div>
+        <div class="sn-tier-flag">PERPETUAL LICENSE</div>
         <div class="sn-tier-label">Sentinel</div>
-        <div class="sn-tier-name">Founder Edition</div>
-        <div class="sn-tier-plabel">Early adopter price</div>
-        <div class="sn-tier-price">$99 <span class="was">$149</span></div>
-        <div class="sn-tier-sub">One-time purchase. Early adopter price through December 31, 2026 — $149 regular.</div>
+        <div class="sn-tier-name">Sentinel license</div>
+        <div class="sn-tier-plabel">One-time purchase</div>
+        <div class="sn-tier-price">$99</div>
+        <div class="sn-tier-sub">A perpetual license — buy it once and keep it. No recurring subscription.</div>
         <ul>
           <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The Sentinel software</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>No subscription</b> — a perpetual license, paid once</span></li>
           <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>No per-sensor licensing</b> — add supported sensors, zones and boards without buying another license</span></li>
           <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>One license, one Sentinel system</b></span></li>
           <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="#00E676" stroke-width="1.3"/><path d="M5 7.5l2 2 3-3" stroke="#00E676" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Local-first — runs on your own network</span></li>
@@ -363,7 +520,7 @@
         <a class="btn btn-sn btn-lg" href="../contact/?product=Sentinel" style="justify-content:center">Join Sentinel Early Access</a>
       </div>
     </div>
-    <p class="sn-demo-note" style="margin-top:32px">A license activates one Sentinel system at a time; replacing or migrating a system is supported. December 31, 2026 ends the early adopter price for new customers; a license already bought is unaffected. Paid licenses are covered by a <a class="inline" href="../terms.html#refunds">30-day refund</a>, available upon license deactivation. Sentinel remains in active development — platform support and compatibility details will be published before release. Security-system data stays in your home.</p>
+    <p class="sn-demo-note" style="margin-top:32px">Sentinel is a single edition: a $99 perpetual license with no recurring subscription. A license activates one Sentinel system at a time; replacing or migrating a system is supported. Paid licenses are covered by a <a class="inline" href="../terms.html#refunds">30-day refund</a>, available upon license deactivation. Sentinel remains in active development — platform support and compatibility details will be published before release. Your Sentinel data stays in your home.</p>
   </div>
 </section>
 
@@ -391,18 +548,18 @@
         <span class="sn-hw-state">Used in development</span>
       </div>
       <div class="sn-hw-card">
-        <div class="sn-ico"><svg viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="2.5" stroke-width="1.5"/><path d="M13 10.5V5M13 20.5v-5M15.5 13H21M5 13h5.5" stroke-width="1.3" stroke-linecap="round"/><circle cx="13" cy="5" r="1.4" stroke-width="1.3"/><circle cx="21" cy="13" r="1.4" stroke-width="1.3"/><circle cx="5" cy="13" r="1.4" stroke-width="1.3"/></svg></div>
-        <span class="sn-hw-tag opt">Planned</span>
-        <h3>Zigbee Coordinator</h3>
-        <p>Planned: Zigbee device support — locks, contacts and sensors — alongside the wired system.</p>
-        <span class="sn-hw-state off">Not supported yet</span>
+        <div class="sn-ico"><svg viewBox="0 0 26 26" fill="none"><rect x="6" y="3" width="14" height="20" rx="2.5" stroke-width="1.5"/><circle cx="13" cy="10" r="2.5" stroke-width="1.5"/><path d="M10 16h6M10 19h4" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+        <span class="sn-hw-tag">Supported</span>
+        <h3>Kentix MultiSensor</h3>
+        <p>Feeds temperature, humidity, dew point, surface temperature, air quality and more into Sentinel's environment panel, with a Normal or Warning status for each sensor.</p>
+        <span class="sn-hw-state">Used in development</span>
       </div>
       <div class="sn-hw-card">
-        <div class="sn-ico"><svg viewBox="0 0 26 26" fill="none"><path d="M6 16c0-3.9 3.1-7 7-7s7 3.1 7 7" stroke-width="1.5" stroke-linecap="round"/><path d="M9 16c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke-width="1.5" stroke-linecap="round"/><circle cx="13" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg></div>
-        <span class="sn-hw-tag opt">Planned</span>
-        <h3>Z-Wave Controller</h3>
-        <p>Planned: optional Z-Wave support for a broader range of smart-home devices.</p>
-        <span class="sn-hw-state off">Not supported yet</span>
+        <div class="sn-ico"><svg viewBox="0 0 26 26" fill="none"><path d="M3 11L13 4l10 7v11H3z" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 22v-7h12v7M7 18h12" stroke-width="1.3"/></svg></div>
+        <span class="sn-hw-tag">Supported</span>
+        <h3>Konnected Garage Door Opener</h3>
+        <p>An ESPHome-based opener that gives Sentinel garage door status, the open-duration timer and Open, Stop and Close control.</p>
+        <span class="sn-hw-state">Used in development</span>
       </div>
     </div>
     <p class="sn-demo-note" style="margin-top:32px">We don't sell hardware and we don't lock you to a vendor — buy yours wherever you like. The supported-hardware list will be published before release.<br>Planning a specific setup? <a class="link-arrow" href="mailto:info@zoneary.com?subject=Sentinel%20hardware" style="font-size:12px">info@zoneary.com</a></p>
@@ -417,7 +574,7 @@
     <div class="sn-cta-inner reveal">
       <span class="eyebrow sn-eb" style="justify-content:center"><i></i>Modernize the home you already own.</span>
       <h2>Ready to retire<br><span class="sn-warm">that old keypad?</span></h2>
-      <p>Sentinel is in active development. Founder Edition is $99 through December 31, 2026 — join early access to be first in line and follow the build.</p>
+      <p>Sentinel is in active development. One $99 perpetual license, no subscription — join early access to be first in line and follow the build.</p>
       <div class="sn-cta-actions">
         <a class="btn btn-sn btn-lg" href="../contact/?product=Sentinel">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v11M8 11l4 4 4-4M5 20h14"/></svg>
@@ -441,7 +598,7 @@
         <p>Serious, local-first security software for the rest of us.</p>
         <div class="foot-tag"><b>See it. Understand it. Protect it.</b></div>
       </div>
-      <div class="fcol"><h5>Products</h5><a href="../watchtower/">Watchtower</a><a href="../pulsegrid/">PulseGrid</a><a href="./">Sentinel</a></div>
+      <div class="fcol"><h5>Products</h5><a href="../watchtower/">Watchtower</a><a href="./">Sentinel</a><a href="../pulsegrid/">PulseGrid</a></div>
       <div class="fcol"><h5>Sentinel</h5><a href="#how">How it works</a><a href="#demo">Live demo</a><a href="#pricing">Pricing</a><a href="#hardware">Recommended hardware</a></div>
       <div class="fcol"><h5>Company</h5><a href="../about/">Meet Zoneary</a><a href="../contact/?product=Sentinel">Early access</a><a href="../support.html">Support</a></div>
     </div>
@@ -453,7 +610,79 @@
   </div>
 </footer>
 
+<!-- enlarge screenshots / play videos — one shared dialog -->
+<dialog class="sn-lightbox" id="sn-lightbox" aria-label="Enlarged view">
+  <button class="sn-lb-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="sn-lb-body" id="sn-lb-body"></div>
+</dialog>
+
 <script src="../js/main.js"></script>
+<script>
+  /* Screenshot enlargement, click-to-play video and manual state switches.
+     Videos: nothing is requested from YouTube until the visitor presses play,
+     and then only from youtube-nocookie.com (privacy-enhanced mode). */
+  (function () {
+    var dlg = document.getElementById('sn-lightbox');
+    var body = document.getElementById('sn-lb-body');
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+
+    function open(node, label) {
+      body.innerHTML = '';
+      body.appendChild(node);
+      dlg.setAttribute('aria-label', label);
+      dlg.showModal();
+    }
+    dlg.addEventListener('close', function () { body.innerHTML = ''; });   // stops playback
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.querySelector('.sn-lb-close').addEventListener('click', function () { dlg.close(); });
+
+    document.querySelectorAll('.sn-zoom').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var src = btn.querySelector('img');
+        var img = document.createElement('img');
+        img.alt = src.alt;
+        /* fit the viewport, keep the native ratio, never upscale past 1.8x */
+        img.onload = function () {
+          var s = Math.min(innerWidth * 0.94 / img.naturalWidth, innerHeight * 0.9 / img.naturalHeight, 1.8);
+          img.style.width = Math.round(img.naturalWidth * s) + 'px';
+          img.style.height = Math.round(img.naturalHeight * s) + 'px';
+        };
+        img.src = src.currentSrc || src.src;
+        open(img, 'Enlarged screenshot');
+      });
+    });
+
+    document.querySelectorAll('[data-yt]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var wrap = document.createElement('div');
+        wrap.className = 'sn-lb-video';
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(btn.dataset.yt) + '?autoplay=1&rel=0&playsinline=1';
+        f.title = btn.dataset.title;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        wrap.appendChild(f);
+        open(wrap, btn.dataset.title);
+      });
+    });
+  })();
+
+  (function () {
+    document.querySelectorAll('.sn-switch').forEach(function (group) {
+      group.querySelectorAll('button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          group.querySelectorAll('button').forEach(function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+          btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true');
+          var img = document.getElementById(btn.dataset.target);
+          img.src = btn.dataset.src; img.alt = btn.dataset.alt;
+          img.width = +btn.dataset.w; img.height = +btn.dataset.h;
+          var cap = document.getElementById(btn.dataset.target + '-cap');
+          if (cap && btn.dataset.cap) cap.textContent = btn.dataset.cap;
+        });
+      });
+    });
+  })();
+</script>
 <script>
   /* Sentinel live-demo state switching — reuses the original demo (demo.html?state=…) */
   var SENTINEL_CAPTIONS = {
