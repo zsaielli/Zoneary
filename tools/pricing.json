@@ -33,12 +33,14 @@
   },
 
   "sentinel": {
-    "founder": {
-      "name": "Sentinel Founder Edition",
-      "launch_price": "$99",
-      "regular_price": "$149",
-      "licensing": "one active Sentinel system per license; no per-sensor licensing"
-    }
+    "license": {
+      "name": "Sentinel",
+      "price": "$99",
+      "model": "perpetual license, one-time purchase, single edition, no recurring subscription",
+      "licensing": "one active Sentinel system per license; no per-sensor licensing",
+      "decided": "2026-12-12 by the Product Owner: permanent $99, the $149 regular price and the December 31, 2026 early-adopter expiry are retired for Sentinel. promo_ends above applies to Watchtower only."
+    },
+    "retired_phrases": ["$149", "December 31, 2026", "Founder Edition", "early adopter", "Early adopter"]
   },
 
   "forbidden_claims": [

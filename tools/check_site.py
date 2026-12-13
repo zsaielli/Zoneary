@@ -287,7 +287,7 @@ def main():
         tm_txt = open(tm, encoding="utf-8").read() if os.path.isfile(tm) else ""
 
         wtf, wtc = cfg["watchtower"]["founder"], cfg["watchtower"]["community"]
-        snf = cfg["sentinel"]["founder"]
+        snl = cfg["sentinel"]["license"]
         refund = "%d-day refund" % cfg["refund_days"]
 
         must = [
@@ -298,9 +298,8 @@ def main():
             (wt_txt, "watchtower/index.html", wtc["price"]),
             (wt_txt, "watchtower/index.html", "%d cameras" % wtc["max_cameras"]),
             (wt_txt, "watchtower/index.html", "%d days" % wtc["max_retention_days"]),
-            (sn_txt, "sentinel/index.html", snf["launch_price"]),
-            (sn_txt, "sentinel/index.html", snf["regular_price"]),
-            (sn_txt, "sentinel/index.html", cfg["promo_ends"]),
+            (sn_txt, "sentinel/index.html", snl["price"]),
+            (sn_txt, "sentinel/index.html", "perpetual license"),
             # the refund policy: on both paid product pages and spelled out in Terms.
             # The condition is asserted alongside the offer on every page that makes
             # it - the refund is not unconditional and must never read as if it is.
@@ -317,6 +316,12 @@ def main():
             if txt and value not in txt:
                 problems.append("%s: pricing.json says %r but the page does not contain it"
                                 % (name, value))
+
+        # Sentinel's launch promo was retired for a permanent price; none of its
+        # wording may come back on the Sentinel page (the demo is a separate file).
+        for bad in cfg["sentinel"].get("retired_phrases", []):
+            if sn_txt and bad in sn_txt:
+                problems.append("sentinel/index.html: retired pricing phrase %r appears" % bad)
 
         # guardrails: claims we have explicitly ruled out, anywhere on the site
         for f in html:
