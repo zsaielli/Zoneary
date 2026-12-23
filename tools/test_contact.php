@@ -844,7 +844,6 @@ $pages = array_merge(glob($siteRoot . '/*.html') ?: [], glob($siteRoot . '/*/ind
 $footerContact = 0;
 foreach ($pages as $f) {
     $text = file_get_contents($f);
-    // the glob covers *.html and */index.html, so sentinel/demo.html is out of scope
     $name = str_replace(DIRECTORY_SEPARATOR, '/', substr($f, strlen($siteRoot) + 1));
     // no "Contact" link may be a mailto any more
     T::ok(
@@ -930,7 +929,9 @@ foreach (['#what', '#features', '#health'] as $frag) {
     T::contains($pg, 'href="' . $frag . '"', "the informational anchor $frag is left alone");
 }
 $sn = file_get_contents($siteRoot . '/sentinel/index.html');
-T::contains($sn, 'href="#demo"', 'Sentinel\'s "See the live demo" anchor is left alone');
+T::contains($sn, 'href="#tour"', 'Sentinel\'s "Take the tour" anchor is left alone');
+T::ok(strpos($sn, '#demo') === false && strpos($sn, 'demo.html') === false,
+    'the retired Sentinel demo is not linked');
 $wt = file_get_contents($siteRoot . '/watchtower/index.html');
 T::contains($wt, 'href="#overview"', 'Watchtower\'s "See how it works" anchor is left alone');
 

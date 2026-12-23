@@ -196,8 +196,29 @@ def main():
                 json.loads(block)
             except Exception as exc:
                 problems.append("%s: JSON-LD does not parse (%s)" % (name, exc))
-        if name != "sentinel/demo.html" and not CANON.search(text):
+        if not CANON.search(text):
             problems.append("%s: no canonical URL declared" % name)
+
+    # ---- Sentinel 3.0: the 2.x demo and imagery stay retired -----------------
+    # The demo, its fonts and the 2.x screenshots live in archive/sentinel-2x/,
+    # outside the deployed tree. Nothing under site/ may bring them back, and
+    # the demo's old address must keep redirecting to the product page.
+    for dirpath, _dirs, names in os.walk(root):
+        for fn in names:
+            r = rel(os.path.join(dirpath, fn), root)
+            if re.search(r"demo\.html|demo-fonts|tailwind|v2\.26|sentinel_dashboard|orbitron|exo2|sharetechmono", r, re.I):
+                problems.append("%s: retired Sentinel 2.x file is back in the deployed site" % r)
+    RETIRED = re.compile(r"demo\.html|#demo|live demo|v2\.26|\bALPINE\b|youtube|one-tap arm|"
+                         r"full event log|arm (?:to )?stay|stay (?:and|or|/) away|no codes|"
+                         r"unlimited history|3\.26\.1222", re.I)
+    for f in html:
+        for m in RETIRED.finditer(open(f, encoding="utf-8", errors="replace").read()):
+            problems.append("%s: retired Sentinel reference %r" % (rel(f, root), m.group(0)))
+    hta = os.path.join(root, ".htaccess")
+    if not (os.path.isfile(hta) and re.search(
+            r"^RewriteRule \^sentinel/demo\\\.html\$ \S*/sentinel/ \[R=301",
+            open(hta, encoding="utf-8").read(), re.M)):
+        problems.append(".htaccess: the retired demo URL no longer redirects to /sentinel/")
 
     # ---- FAQ structured data must describe the FAQ a reader actually sees ----
     # Schema that drifts from the page stops being a description and becomes a
@@ -247,8 +268,6 @@ def main():
         # every indexable page should be listed
         for f in html:
             n = rel(f, root)
-            if n.startswith("sentinel/demo"):
-                continue
             if n not in listed:
                 problems.append("sitemap.xml: %s is not listed" % n)
 
@@ -318,7 +337,7 @@ def main():
                                 % (name, value))
 
         # Sentinel's launch promo was retired for a permanent price; none of its
-        # wording may come back on the Sentinel page (the demo is a separate file).
+        # wording may come back on the Sentinel page.
         for bad in cfg["sentinel"].get("retired_phrases", []):
             if sn_txt and bad in sn_txt:
                 problems.append("sentinel/index.html: retired pricing phrase %r appears" % bad)
@@ -437,7 +456,7 @@ def main():
     # missed them because it searched for mailto: - a different failure mode -
     # so this checks the destination itself, whatever scheme it uses.
     #
-    # Informational anchors (Features, What it is, See the live demo, See how it
+    # Informational anchors (Features, What it is, Take the tour, See how it
     # works) are deliberately out of scope: they lead somewhere a reader wants to
     # go, not to another button.
     ANCHOR = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.S | re.I)

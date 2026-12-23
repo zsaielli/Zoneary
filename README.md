@@ -9,7 +9,7 @@ Public source for the Zoneary marketing website.
 
 - **Watchtower** — local-first video management system (flagship)
 - **PulseGrid** — infrastructure health monitoring
-- **Sentinel** — home security control
+- **Sentinel** — home awareness & automation
 
 ## Branches
 

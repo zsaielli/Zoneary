@@ -34,3 +34,12 @@ __pycache__/
 
 # Internal working notes - kept locally, not published to this repository
 docs/licensing-decisions.md
+
+# Unsanitized Sentinel captures: LAN addresses, device IDs and a ZIP code are
+# visible. This repository is public. tools/build_sentinel_images.py writes the
+# public derivatives.
+assets/Sentinel Screenshots/Horizon 3.0/
+assets/Sentinel Screenshots/Old 2.0 shots/SN-01a.png
+assets/Sentinel Screenshots/Old 2.0 shots/SN-08.png
+assets/Sentinel Screenshots/Old 2.0 shots/SN-08a.png
+assets/Sentinel Screenshots/Old 2.0 shots/SN-08b.png

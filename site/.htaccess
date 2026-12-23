@@ -24,3 +24,7 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.zoneary\.com\.?(:[0-9]+)?$ [NC]
 RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
 RewriteRule ^ https://zoneary.com%{REQUEST_URI} [R=301,L]
+
+# The Sentinel 2.x interactive demo is retired. Its address goes to the product
+# page; QSD drops the old ?state= value so it cannot follow the visitor.
+RewriteRule ^sentinel/demo\.html$ https://zoneary.com/sentinel/ [R=301,L,QSD]

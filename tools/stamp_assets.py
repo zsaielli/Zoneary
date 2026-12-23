@@ -30,7 +30,7 @@ import sys
 # fonts.css is deliberately not stamped: it is referenced by the same pages but
 # carries only @font-face declarations, so a stale copy degrades typography
 # rather than function. Add it here if that ever stops being true.
-STAMPED = ("styles.css", "sentinel.css")
+STAMPED = ("styles.css", "sentinel.css", "showcase.css")
 
 VERSION_LEN = 8
 
