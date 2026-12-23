@@ -40,13 +40,9 @@ IMAGES = {
     "settings-devices":  ("Sentinel_Settings2.png", (360, 206, 1874, 798), (1514, 900)),
     "settings-devices-phone": ("Sentinel_Settings2.png", (360, 206, 1105, 624), (745,)),
 }
-for state, name in (("closed", "Sentinel_Garages.jpg"),
-                    ("opening", "Sentinel_Garage_Opening.jpg"),
-                    ("open", "Sentinel_Garage_Open.jpg"),
-                    ("warning", "Sentinel_Garage_Closing_Warning.jpg"),
-                    ("closing", "Sentinel_Garage_Closing.jpg")):
-    IMAGES["garage-" + state] = (name, None, FULL)
-    IMAGES["garage-%s-phone" % state] = (name, (30, 212, 1100, 822), (1070,))
+# The garage section runs a simulation (site/assets/horizon-garage/); this
+# screenshot is its fallback for visitors without JavaScript.
+IMAGES["garage-closed"] = ("Sentinel_Garages.jpg", None, FULL)
 
 
 def main():

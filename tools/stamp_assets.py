@@ -30,7 +30,8 @@ import sys
 # fonts.css is deliberately not stamped: it is referenced by the same pages but
 # carries only @font-face declarations, so a stale copy degrades typography
 # rather than function. Add it here if that ever stops being true.
-STAMPED = ("styles.css", "sentinel.css", "showcase.css")
+STAMPED = ("styles.css", "sentinel.css", "showcase.css",
+           "horizon-garage.css", "horizon-garage.js")
 
 VERSION_LEN = 8
 
@@ -44,9 +45,9 @@ def content_version(path):
 
 
 def reference_re(name):
-    """Matches href="…/<name>" with or without an existing ?v=… stamp."""
+    """Matches href="…/<name>" or src="…/<name>" with or without an existing ?v=… stamp."""
     return re.compile(
-        r'(href="[^"]*?%s)(\?v=[A-Za-z0-9]+)?(")' % re.escape(name)
+        r'((?:href|src)="[^"]*?%s)(\?v=[A-Za-z0-9]+)?(")' % re.escape(name)
     )
 
 

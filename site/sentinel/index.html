@@ -31,7 +31,7 @@
 <meta name="twitter:image:alt" content="The Sentinel 3.0 home dashboard, showing doors, environment, garage and camera summaries" />
 <link rel="stylesheet" href="../css/fonts.css" />
 <link rel="stylesheet" href="../css/styles.css?v=4c4c7bcd" />
-<link rel="stylesheet" href="sentinel.css?v=43d7f48c" />
+<link rel="stylesheet" href="sentinel.css?v=780c62f9" />
 <!-- Structured data -->
 <script type="application/ld+json">
 {
@@ -74,6 +74,8 @@
   "email": "info@zoneary.com"
 }
 </script>
+<link rel="stylesheet" href="../assets/horizon-garage/horizon-garage.css?v=d1766faf" />
+<noscript><style>.reveal{opacity:1;transform:none}.sn-sim-label,.sn-sim+.sn-fineprint{display:none}</style></noscript>
 </head>
 <body class="sn-page">
 <div class="atmos"><div class="top-glow"></div><div class="grid"></div></div>
@@ -172,14 +174,19 @@
   <div class="wrap">
     <div class="sn-lead reveal">
       <h2>Did you close the garage? <span class="sn-gold">Just look.</span></h2>
-      <p>The picture shows where the door is, and a timer shows how long it’s been open. Open, stop or close a compatible opener from the same card. Sentinel asks you to confirm before it opens or closes the door.</p>
+      <p>The picture shows whether the door is open, closed or moving, and a timer shows how long it’s been open. Open, stop or close a compatible opener from the same card. Sentinel asks you to confirm before it opens or closes the door.</p>
     </div>
-    <figure class="sn-stage reveal" id="garage-stage">
-      <div class="sn-switch" role="group" aria-label="Choose a screenshot of the garage door"><button type="button" class="on" aria-pressed="true" data-shot="garage-closed" data-alt="Sentinel Garages screen: Main Garage, closed" data-cap="The door is closed, and the card shows since when.">Closed</button><button type="button" aria-pressed="false" data-shot="garage-opening" data-alt="Sentinel Garages screen: Main Garage, opening" data-cap="The door is opening. The picture changes with it.">Opening</button><button type="button" aria-pressed="false" data-shot="garage-open" data-alt="Sentinel Garages screen: Main Garage, open" data-cap="Open for 19 seconds, and counting.">Open</button><button type="button" aria-pressed="false" data-shot="garage-warning" data-alt="Sentinel Garages screen: Main Garage, preparing to close" data-cap="The opener sounds its warning before the door moves. Stop cancels it.">Preparing to close</button><button type="button" aria-pressed="false" data-shot="garage-closing" data-alt="Sentinel Garages screen: Main Garage, closing" data-cap="The door is on its way down. Next stop: closed.">Closing</button></div>
-      <button class="sn-zoom " type="button" data-full="../assets/sentinel/horizon/garage-closed-1920.webp" aria-label="Enlarge: Garages screen"><picture><source media="(max-width:640px)" srcset="../assets/sentinel/horizon/garage-closed-phone-1070.webp" width="1070" height="610" /><img src="../assets/sentinel/horizon/garage-closed-1280.webp" srcset="../assets/sentinel/horizon/garage-closed-800.webp 800w, ../assets/sentinel/horizon/garage-closed-1280.webp 1280w, ../assets/sentinel/horizon/garage-closed-1920.webp 1920w" sizes="(max-width:1240px) 92vw, 1152px" alt="Sentinel Garages screen: Main Garage, closed" width="1920" height="945" loading="lazy" /></picture></button>
-      <figcaption aria-live="polite">The door is closed, and the card shows since when.</figcaption>
-    </figure>
-    <p class="sn-fineprint sn-center">These are screenshots from a working system. Choosing a state changes the picture, not a door. Shown with a Konnected garage door opener; the house is an illustration built into Sentinel.</p>
+    <!-- Sentinel's own garage card with a simulated opener: assets/horizon-garage/.
+         The script replaces the screenshot, which is what visitors without
+         JavaScript see. It connects to nothing and resets on reload. -->
+    <div class="sn-sim reveal" id="garage-stage">
+      <p class="sn-sim-label"><b>Interactive simulation.</b> Press Open and watch the door.</p>
+      <div class="hzg" data-horizon-garage data-period="day">
+        <img src="../assets/sentinel/horizon/garage-closed-1280.webp" srcset="../assets/sentinel/horizon/garage-closed-800.webp 800w, ../assets/sentinel/horizon/garage-closed-1280.webp 1280w, ../assets/sentinel/horizon/garage-closed-1920.webp 1920w" sizes="(max-width:1240px) 92vw, 1152px" alt="Sentinel Garages screen: Main Garage, closed, with Open, Stop and Close buttons" width="1920" height="945" loading="lazy" />
+      </div>
+      <noscript><p class="sn-fineprint sn-center">The simulation needs JavaScript. This is a screenshot of the same screen.</p></noscript>
+    </div>
+    <p class="sn-fineprint sn-center">The buttons move a picture, not a door. The house is an illustration built into Sentinel. A real opener sounds its warning before closing; this one is silent.</p>
   </div>
 </section>
 
@@ -355,6 +362,7 @@
 </dialog>
 
 <script src="../js/main.js"></script>
+<script src="../assets/horizon-garage/horizon-garage.js?v=a2c6f316" defer></script>
 <script>
 (function () {
   /* ---- swap one screenshot for another inside a stage ----
@@ -400,14 +408,6 @@
       b.classList.toggle('on', b === btn); b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
     });
   }
-
-  /* ---- garage sequence ---- */
-  var g = document.getElementById('garage-stage'), gs = g.querySelector('.sn-switch');
-  g.querySelector('.sn-zoom').dataset.name = 'garage-closed';
-  gs.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    press(gs, b); show(g, b.dataset.shot, b.dataset.alt, b.dataset.cap);
-  });
 
   /* ---- time of day ----
      Add twilight and night here when their captures arrive (same viewport as

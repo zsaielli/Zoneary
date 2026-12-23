@@ -214,6 +214,25 @@ def main():
     for f in html:
         for m in RETIRED.finditer(open(f, encoding="utf-8", errors="replace").read()):
             problems.append("%s: retired Sentinel reference %r" % (rel(f, root), m.group(0)))
+    # ---- garage simulation: self-contained, with a fallback ------------------
+    # The simulated garage card must never be able to reach a device or a
+    # server, and the page must keep a screenshot for visitors without
+    # JavaScript.
+    sim = os.path.join(root, "assets", "horizon-garage")
+    for fn in ("horizon-garage.js", "horizon-garage.css"):
+        p = os.path.join(sim, fn)
+        if not os.path.isfile(p):
+            problems.append("assets/horizon-garage/%s is missing" % fn)
+            continue
+        for m in re.finditer(r"fetch\s*\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|"
+                             r"localStorage|sessionStorage|document\.cookie|https?://",
+                             open(p, encoding="utf-8").read()):
+            problems.append("assets/horizon-garage/%s: network or storage use %r" % (fn, m.group(0)))
+    sp = os.path.join(root, "sentinel", "index.html")
+    if os.path.isfile(sp) and not re.search(
+            r"data-horizon-garage[^>]*>\s*<img [^>]*garage-closed", open(sp, encoding="utf-8").read()):
+        problems.append("sentinel/index.html: the garage simulation has no fallback screenshot")
+
     hta = os.path.join(root, ".htaccess")
     if not (os.path.isfile(hta) and re.search(
             r"^RewriteRule \^sentinel/demo\\\.html\$ \S*/sentinel/ \[R=301",
