@@ -1,0 +1,130 @@
+/* HORIZON garage demonstration. Values are Sentinel's own (horizon.css).
+   Everything is prefixed hzg- and scoped under .hzg; nothing here styles the
+   host page. The only global name is the font 'HZG Jost'. */
+@font-face {
+  font-family: 'HZG Jost';
+  src: url('fonts/jost-variable-latin.woff2') format('woff2');
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+
+.hzg {
+  --ink: #f6efe4; --ink-2: rgba(246, 239, 228, 0.78); --ink-3: rgba(246, 239, 228, 0.58);
+  --champagne: #ecd6ad; --champagne-2: #f6e7c8; --bronze-line: rgba(214, 176, 118, 0.55);
+  --surface: rgba(26, 22, 19, 0.42); --line: rgba(255, 236, 206, 0.14); --line-strong: rgba(255, 236, 206, 0.22);
+  --sheen: linear-gradient(180deg, rgba(255, 246, 230, 0.07), rgba(255, 246, 230, 0.012) 38%, rgba(255, 246, 230, 0));
+  --ok-bg: rgba(108, 190, 128, 0.17); --ok-line: rgba(143, 214, 161, 0.42);
+  --warn-bg: rgba(240, 170, 60, 0.17); --warn-line: rgba(244, 185, 87, 0.5);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  position: relative; isolation: isolate; overflow: hidden; display: block; box-sizing: border-box;
+  border-radius: 24px; padding: clamp(12px, 2.4vw, 28px); background: #120e0b; color: var(--ink);
+  font-family: 'HZG Jost', 'Avenir Next', 'Segoe UI', system-ui, sans-serif; font-size: 16px; font-weight: 400;
+  line-height: 1.4; letter-spacing: normal; text-align: left;
+  font-variant-numeric: tabular-nums lining-nums; -webkit-font-smoothing: antialiased;
+}
+/* Before the script runs, and without JavaScript: the closed door. */
+.hzg > img { display: block; width: 100%; height: auto; border-radius: 18px; }
+.hzg *, .hzg *::before, .hzg *::after { box-sizing: border-box; }
+.hzg :is(p, h3) { margin: 0; padding: 0; font-family: inherit; letter-spacing: inherit; }
+.hzg img { max-width: none; }
+
+/* The residence behind the card, receded as on every page but Home. */
+.hzg-scene { position: absolute; inset: 0; z-index: -1; }
+.hzg-scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 46%; }
+.hzg-scene::after { content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(14, 11, 9, 0.46) 0%, rgba(14, 11, 9, 0.72) 30%, rgba(14, 11, 9, 0.88) 62%, rgba(14, 11, 9, 0.94) 100%); }
+
+.hzg-card { container: hzgcard / inline-size; position: relative; padding: 24px 26px; border-radius: 24px;
+  background: var(--sheen), var(--surface); border: 1px solid var(--line);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32), 0 2px 6px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 236, 200, 0.13), inset 0 0 0 1px rgba(255, 244, 226, 0.02);
+  -webkit-backdrop-filter: blur(20px) saturate(118%); backdrop-filter: blur(20px) saturate(118%); }
+.hzg-card[data-tone="warn"] { border-color: var(--warn-line); }
+.hzg-card[data-tone="moving"] { border-color: var(--bronze-line); }
+
+.hzg-in { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "art" "side"; gap: 16px; align-content: start; }
+.hzg-head { grid-area: head; display: flex; align-items: center; gap: 14px; }
+.hzg-card-icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; flex: none;
+  border: 1px solid var(--bronze-line); color: var(--champagne); background: rgba(199, 156, 97, 0.08); }
+.hzg-card-icon .hzg-ic { width: 26px; height: 26px; }
+.hzg .hzg-title { font-size: 22px; font-weight: 450; line-height: 1.15; color: inherit; }
+.hzg-title, .hzg-sub { white-space: nowrap; }
+.hzg-sub { margin-top: 3px; font-size: 14px; color: var(--ink-3); }
+.hzg-pill { margin-left: auto; display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px;
+  font-size: 13px; font-weight: 500; letter-spacing: 0.02em; white-space: nowrap; border: 1px solid transparent; line-height: 1.35; }
+.hzg-pill[data-tone="secure"] { color: #b7ebc3; background: var(--ok-bg); border-color: var(--ok-line); }
+.hzg-pill[data-tone="warn"] { color: #ffd897; background: var(--warn-bg); border-color: var(--warn-line); }
+.hzg-pill[data-tone="moving"] { color: var(--champagne-2); background: rgba(199, 156, 97, 0.18); border-color: var(--bronze-line); }
+
+/* The photograph covers its box, positioned by hand in container units so the
+   door surface stays registered with the opening at every size. */
+.hzg-photo { grid-area: art; margin: 6px 0 0; aspect-ratio: 16 / 10; position: relative; overflow: hidden; border-radius: 18px;
+  container-type: size; background: #17120e; isolation: isolate; box-shadow: inset 0 0 0 1px rgba(255, 236, 206, 0.10); }
+.hzg-stage { position: absolute; inset: 0; }
+.hzg-frame { --fw: max(100cqw, 177.78cqh); --fh: calc(var(--fw) / 1.7778); position: absolute; width: var(--fw); height: var(--fh);
+  left: clamp(calc(100cqw - var(--fw)), calc(50cqw - var(--fw) * 0.5), 0px);
+  top: clamp(calc(100cqh - var(--fh)), calc(50cqh - var(--fh) * 0.55), 0px); }
+.hzg-base { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hzg-door-box { position: absolute; overflow: hidden; }
+.hzg-door { position: absolute; inset: 0; will-change: transform; }
+.hzg-door-img { display: block; width: 100%; height: 100%; }
+.hzg-door-edge { position: absolute; left: 0; right: 0; top: 100%; height: 9%; background: linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0)); }
+.hzg-overlay { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+/* Reduced motion only: a still picture with the direction marked. */
+.hzg-arrow { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(20, 16, 13, 0.6); border: 1px solid var(--bronze-line); color: var(--champagne-2); }
+.hzg-arrow .hzg-ic { width: 28px; height: 28px; }
+
+.hzg-side { grid-area: side; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+/* Room for the longest line, so the buttons never move under a finger. */
+.hzg .hzg-status { font-size: 18px; line-height: 1.4; color: var(--ink-2); text-align: center; min-height: 4.2em; display: block; align-content: center; }
+.hzg-status b { color: var(--ink); font-weight: 450; }
+.hzg-ctrl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.hzg-btn { appearance: none; -webkit-appearance: none; margin: 0; border: 1px solid var(--line-strong); background: rgba(255, 245, 228, 0.06); color: var(--ink);
+  font: inherit; font-size: 17px; font-weight: 450; letter-spacing: 0.02em; min-height: 56px; padding: 0 10px; border-radius: 18px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; position: relative;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform 0.18s var(--ease); }
+.hzg-btn::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: rgba(255, 244, 226, 0.08); opacity: 0; transition: opacity 0.18s var(--ease); pointer-events: none; }
+@media (hover: hover) { .hzg-btn:hover::after { opacity: 1; } }
+.hzg-btn:active::after { opacity: 1; }
+.hzg-btn:active { transform: scale(0.97); }
+.hzg-btn:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+.hzg-btn .hzg-ic { width: 20px; height: 20px; flex: none; }
+.hzg-btn-small { min-height: 44px; padding: 0 18px; font-size: 14px; border-radius: 999px; flex: none; }
+
+.hzg-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 16px; padding: 0 4px; }
+.hzg .hzg-note { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.hzg .hzg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@container hzgcard (min-width: 560px) {
+  .hzg-side { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(300px, 420px); align-items: center; column-gap: 24px; }
+  .hzg .hzg-status { text-align: left; font-size: 20px; min-height: 5.6em; }
+}
+@container hzgcard (min-width: 860px) {
+  .hzg-in { grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); grid-template-areas: "head head" "art side"; column-gap: 28px; }
+  .hzg-photo { margin: 0; }
+  .hzg-side { grid-template-columns: minmax(0, 1fr); align-content: center; }
+  .hzg .hzg-status { font-size: 22px; font-weight: 300; align-content: end; }
+}
+@media (max-width: 560px) {
+  .hzg-card { padding: 18px; }
+  .hzg .hzg-title { font-size: 19px; }
+  .hzg-head { gap: 10px; }
+  .hzg-card-icon { width: 40px; height: 40px; border-radius: 12px; }
+  .hzg-btn { gap: 6px; }
+  .hzg-foot { flex-direction: column; text-align: center; }
+}
+/* The smallest phones: the longest pill and one more line of status fit. */
+@container hzgcard (max-width: 310px) {
+  .hzg-card-icon { display: none; }
+  .hzg-pill { font-size: 12px; padding: 4px 9px; }
+  .hzg .hzg-status { min-height: 5.6em; }
+  .hzg-ctrl { gap: 8px; }
+  .hzg-ctrl .hzg-btn { font-size: 15px; gap: 4px; padding: 0 4px; }
+}
+@container hzgcard (max-width: 260px) {
+  .hzg-head { gap: 8px; }
+  .hzg .hzg-title { font-size: 17px; }
+  .hzg-sub { font-size: 13px; }
+  .hzg-pill { font-size: 11px; padding: 4px 7px; letter-spacing: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .hzg-btn, .hzg-btn::after { transition: none; } .hzg-btn:active { transform: none; } }
+@media (prefers-reduced-transparency: reduce) { .hzg-card { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--sheen), rgba(36, 29, 23, 0.95); } }

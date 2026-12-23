@@ -75,6 +75,13 @@
 .sn-switch button:hover{color:var(--ink)}
 .sn-switch button.on{background:linear-gradient(180deg,#e9c88f,#bf8a45);color:#1d1206}
 
+/* ---- garage simulation ----
+   Only the frame around it: the card's own look lives in
+   assets/horizon-garage/ and stays as Sentinel engineering supplied it. */
+.sn-sim .hzg{box-shadow:0 0 0 1px var(--hz-line),0 50px 120px -50px #000,0 0 90px -50px rgba(227,184,119,.55)}
+.sn-sim-label{text-align:center;color:var(--steel);font-size:16px;line-height:1.5;margin-bottom:18px}
+.sn-sim-label b{color:var(--hz);font-weight:600}
+
 /* ---- supporting text ---- */
 .sn-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3.4vw,52px);margin-top:clamp(26px,3vw,40px)}
 .sn-notes.two{grid-template-columns:1fr 1fr}
