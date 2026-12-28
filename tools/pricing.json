@@ -65,6 +65,8 @@
     "bundle discount"
   ],
 
+  "allowed_in_insights": ["monthly subscription", "annual subscription", "annual license"],
+
   "_forbidden_notes": {
     "lifetime*/priority support": "Founder status carries no benefits we have defined. Never imply otherwise.",
     "bundle*": "No Watchtower + Sentinel bundle at launch. Entitlements stay simple."

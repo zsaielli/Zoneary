@@ -40,6 +40,7 @@ The homepage introduces Zoneary and its flagship; each product owns a dedicated 
 /pulsegrid/       PulseGrid
 /sentinel/        Sentinel
 /about/           Meet Zoneary
+/insights/        Zoneary Insights — articles (see docs/insights.md)
 ```
 
 Each product page shares the homepage design system (`site/css/styles.css`) and adds

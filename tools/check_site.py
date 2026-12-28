@@ -19,13 +19,18 @@ Checks
  11. no credential material is present anywhere in the deployable site
  12. internal links use canonical directory URLs (watchtower/), never index.html
  13. a root favicon.ico exists and is a structurally valid ICO file
+ 14. every .xml file (sitemap, Insights feed) is well-formed
+ 15. a page marked noindex is not listed in the sitemap (and need not be)
+ 16. no page carries test content (data-test-content) unless
+     --allow-test-content is given; the production publish never gives it
 
 Usage
-  python tools/check_site.py [--site site] [--quiet]
+  python tools/check_site.py [--site site] [--quiet] [--allow-test-content]
 """
 
 import argparse
 import json
+from xml.etree import ElementTree
 import os
 import re
 import struct
@@ -41,6 +46,8 @@ IDRE = re.compile(r'\bid\s*=\s*"([^"]+)"')
 LDRE = re.compile(
     r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
     re.I | re.S)
+NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', re.I)
+TESTMARK = re.compile(r'<body[^>]*\bdata-test-content\b', re.I)
 CANON = re.compile(r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)["\']', re.I)
 LOC = re.compile(r"<loc>\s*([^<]+?)\s*</loc>", re.I)
 
@@ -120,6 +127,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--site", default="site", help="path to the deployable site root")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--allow-test-content", action="store_true",
+                    help="local development only: tolerate pages marked data-test-content")
     args = ap.parse_args()
 
     root = os.path.abspath(args.site)
@@ -164,7 +173,12 @@ def main():
                 if u.startswith(("http://", "https://")):
                     host = urlparse(u).netloc.lower()
                     zoneary = host.endswith("zoneary.com") or host.endswith("schema.org")
-                    if not zoneary and host not in ALLOWED_EXTERNAL_LINK_HOSTS:
+                    # An Insights article cites its sources with ordinary links. A link the reader
+                    # clicks is not a request the page makes, so only those are let through: the
+                    # same address in an img, script, stylesheet or any other tag still fails.
+                    cited = (name.startswith("insights/") and u.startswith("https://")
+                             and u in A_HREF.findall(text) and u not in ATTR.findall(A_HREF.sub("<a", text)))
+                    if not zoneary and not cited and host not in ALLOWED_EXTERNAL_LINK_HOSTS:
                         problems.append("%s: third-party request to %s (%s)" % (name, host, u))
                 continue
 
@@ -284,11 +298,32 @@ def main():
             if not os.path.isfile(target):
                 problems.append("sitemap.xml: %s does not resolve to a file" % loc)
             listed.add(rel(target, root))
-        # every indexable page should be listed
+        # every indexable page should be listed; a noindex page must not be
         for f in html:
             n = rel(f, root)
-            if n not in listed:
+            noindex = bool(NOINDEX.search(open(f, encoding="utf-8", errors="replace").read()))
+            if noindex and n in listed:
+                problems.append("sitemap.xml: %s is listed but the page says noindex" % n)
+            elif not noindex and n not in listed:
                 problems.append("sitemap.xml: %s is not listed" % n)
+
+    # ---- XML files must parse (sitemap, Insights feed) -----------------------
+    for f in files:
+        if f.lower().endswith(".xml"):
+            try:
+                ElementTree.parse(f)
+            except ElementTree.ParseError as exc:
+                problems.append("%s: not well-formed XML (%s)" % (rel(f, root), exc))
+
+    # ---- test content never reaches production -------------------------------
+    # Placeholder pages are marked <body data-test-content="true">. The publish
+    # workflow runs this check without --allow-test-content, so a branch that
+    # still holds placeholder articles cannot be published by accident.
+    test_pages = [rel(f, root) for f in html
+                  if TESTMARK.search(open(f, encoding="utf-8", errors="replace").read())]
+    if test_pages and not args.allow_test_content:
+        for n in test_pages:
+            problems.append("%s: test content (data-test-content) must not be published" % n)
 
     # ---- root favicon.ico ----------------------------------------------------
     # Crawlers and browsers request /favicon.ico whether or not a page declares
@@ -372,8 +407,11 @@ def main():
         # guardrails: claims we have explicitly ruled out, anywhere on the site
         for f in html:
             low = open(f, encoding="utf-8", errors="replace").read().lower()
+            # An Insights article may name how other companies charge. What Zoneary may not
+            # promise (lifetime, unlimited, bundle, priority support) stays ruled out there too.
+            others = cfg.get("allowed_in_insights", []) if rel(f, root).startswith("insights/") else []
             for bad in cfg.get("forbidden_claims", []):
-                if bad.lower() in low:
+                if bad.lower() in low and bad not in others:
                     problems.append("%s: forbidden claim %r appears" % (rel(f, root), bad))
 
     # ---- the contact form must be server-side, and stay server-side ----------
