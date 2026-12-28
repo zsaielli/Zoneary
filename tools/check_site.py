@@ -329,9 +329,7 @@ def main():
         refund = "%d-day refund" % cfg["refund_days"]
 
         must = [
-            (wt_txt, "watchtower/index.html", wtf["launch_price"]),
-            (wt_txt, "watchtower/index.html", wtf["regular_price"]),
-            (wt_txt, "watchtower/index.html", cfg["promo_ends"]),
+            (wt_txt, "watchtower/index.html", wtf["price"]),
             # Community limits must be stated, not merely implied
             (wt_txt, "watchtower/index.html", wtc["price"]),
             (wt_txt, "watchtower/index.html", "%d cameras" % wtc["max_cameras"]),
@@ -360,6 +358,16 @@ def main():
         for bad in cfg["sentinel"].get("retired_phrases", []):
             if sn_txt and bad in sn_txt:
                 problems.append("sentinel/index.html: retired pricing phrase %r appears" % bad)
+
+        # Promotional pricing was retired on every product page. Insights articles quote other
+        # companies' prices and dates, so they are not held to this list.
+        for f in html:
+            if rel(f, root).startswith("insights/"):
+                continue
+            low = open(f, encoding="utf-8", errors="replace").read().lower()
+            for bad in cfg.get("retired_phrases", []):
+                if re.search(re.escape(bad.lower()) + r"(?![\d.]*\d)", low):
+                    problems.append("%s: retired pricing phrase %r appears" % (rel(f, root), bad))
 
         # guardrails: claims we have explicitly ruled out, anywhere on the site
         for f in html:

@@ -7,8 +7,8 @@
     "This file lives outside site/ so it is never deployed."
   ],
 
-  "promo_ends": "December 31, 2026",
-  "promo_end_note": "December 31, 2026 ends the promotional purchase price for NEW customers only. A license already bought at the launch price is unaffected on January 1, 2027.",
+  "decided": "2026-12-28 by the Product Owner: Watchtower $349 and Sentinel $99 are plain product prices. The $399 regular price, the launch promotion and its December 31, 2026 expiry are retired, with no replacement deadline.",
+  "retired_phrases": ["$399", "$149", "December 31, 2026", "launch price", "launch pricing", "promotional", "early adopter"],
   "refund_days": 30,
   "refund_condition": "upon license deactivation",
   "refund_note": "The refund is NOT unconditional. It requires the entitlement to be relinquished to Zoneary, with a support-assisted path when the system is unreachable. Every page stating the refund must also state the condition - check_site.py enforces the pair.",
@@ -23,10 +23,9 @@
     },
     "founder": {
       "name": "Watchtower Founder Edition",
-      "launch_price": "$349",
-      "regular_price": "$399",
+      "price": "$349",
       "founder_allocation": 500,
-      "founder_designation": "permanent badge/designation for the first 500 paid licenses. NOT tied to the launch price. Carries NO defined benefits - do not promise lifetime updates, special support, or anything else undefined.",
+      "founder_designation": "permanent badge/designation for the first 500 paid licenses. NOT tied to the price. Carries NO defined benefits - do not promise lifetime updates, special support, or anything else undefined.",
       "system_capacity_target": 32,
       "licensing": "one active Watchtower system per license; no per-camera licensing"
     }
@@ -38,7 +37,7 @@
       "price": "$99",
       "model": "perpetual license, one-time purchase, single edition, no recurring subscription",
       "licensing": "one active Sentinel system per license; no per-sensor licensing",
-      "decided": "2026-12-12 by the Product Owner: permanent $99, the $149 regular price and the December 31, 2026 early-adopter expiry are retired for Sentinel. promo_ends above applies to Watchtower only."
+      "decided": "2026-12-12 by the Product Owner: permanent $99, the $149 regular price and the December 31, 2026 early-adopter expiry are retired for Sentinel."
     },
     "retired_phrases": ["$149", "December 31, 2026", "Founder Edition", "early adopter", "Early adopter"]
   },

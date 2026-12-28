@@ -310,11 +310,6 @@ section[id]{scroll-margin-top:114px}
 
 
 /* ============ EDITIONS (Community / Founder) ============ */
-.wt-promo{display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;
-  margin:0 auto clamp(24px,3vw,34px);font-family:var(--mono);font-size:11px;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--wt);border:1px dashed var(--wt-line);
-  background:rgba(0,212,255,.06);border-radius:100px;padding:9px 20px}
-.wt-promo i{width:6px;height:6px;border-radius:50%;background:var(--wt);box-shadow:0 0 8px var(--wt);flex:none}
 .wt-editions{display:grid;grid-template-columns:1fr 1.06fr;gap:16px;max-width:1060px;margin:0 auto;align-items:stretch}
 .wt-ed{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line-2);border-radius:20px;
   padding:clamp(28px,2.6vw,38px);display:flex;flex-direction:column;
@@ -333,7 +328,6 @@ section[id]{scroll-margin-top:114px}
 .wt-ed-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:7px}
 .wt-ed-price .amt{font-family:var(--disp);font-weight:700;font-size:clamp(36px,4.4vw,52px);
   letter-spacing:-.03em;line-height:1;color:var(--ink)}
-.wt-ed-price .was{font-family:var(--disp);font-weight:600;font-size:19px;color:var(--faint);text-decoration:line-through}
 .wt-ed-price .once{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
 .wt-ed-when{font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--wt);margin-bottom:20px}
 .wt-ed-lede{color:var(--muted);font-size:14.5px;line-height:1.65;margin-bottom:22px}
