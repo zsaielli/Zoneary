@@ -74,6 +74,34 @@ If any step fails, nothing is pushed — there is no partial deployment.
 
 ---
 
+## Sitemap dates
+
+Google and Bing use `lastmod` in `site/sitemap.xml` only while it proves accurate. A date moves when a
+page's own content changes: new or corrected text, prices, images. It does not move for navigation,
+footer, styling, alt text or a reordered list. Never date every page at once.
+
+Before publishing, on the revision to be released:
+
+```bash
+git fetch origin
+python tools/sitemap_dates.py                    # which pages differ from the live site
+python tools/sitemap_dates.py --set 2027-01-05   # date them with the publication day
+python tools/check_site.py
+```
+
+- Trivial change: add `--skip support.html`.
+- A picture replaced under the same filename, or text drawn by a script, is invisible to the tool. Date
+  that page with `--only sentinel/`.
+- If publication slips, run `--set` again with the real day.
+- Insights articles: `tools/insights_release.py` dates the article, landing page and homepage itself.
+- New page: add its `<url>` line; `check_site.py` fails until it is listed and dated.
+
+The publish workflow repeats the report as a warning. It does not block, because whether a change is
+trivial is a person's call. Google rereads the sitemap by itself; resubmit it in Search Console only
+if its address changes or the report there shows an error.
+
+---
+
 ## Hostinger setup (one time)
 
 In hPanel → **Website → Git**:

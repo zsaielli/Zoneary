@@ -36,8 +36,8 @@ python tools/check_site.py
 ```
 
 The first command removes the draft guards, sets the publication date everywhere it appears (page,
-metadata, structured data, feed) and adds the sitemap lines. It refuses while an image slot is empty.
-It changes files only: commit, review and publish as `DEPLOYMENT.md` describes.
+metadata, structured data, feed), adds the sitemap lines and dates the landing page and homepage there. It refuses while an image slot is empty.
+Update the homepage link in the same change (step 11 below). It changes files only: commit, review and publish as `DEPLOYMENT.md` describes.
 
 ## Adding an article
 
@@ -62,7 +62,12 @@ writes it between the page's `press:body` markers and, with `--check`, proves th
    Put `<!-- DRAFT ENTRY -->` straight after `<entry>` until publication day.
 9. **Dates and sitemap:** mark the visible dates `<time datetime="..." data-release>`. The release step
    sets them and adds the sitemap line.
-10. **Check:** `python tools/check_site.py`, then preview locally.
+10. **Image text:** every image in the article has real alt text, including the byline icon
+   (`alt="Zoneary logo"`). Bing reports an empty alt as missing.
+11. **Homepage:** on publication day, point the "Latest from Zoneary Insights" link in `site/index.html`
+   at the new article, with the same title as the feed entry and the article's own description.
+   `check_site.py` fails if the link and the newest published feed entry disagree.
+12. **Check:** `python tools/check_site.py`, then preview locally.
 
 When an article is corrected later, change the visible "Updated" date, `article:modified_time`,
 `dateModified`, the feed entry's `<updated>` and the sitemap's `<lastmod>` together, and say what changed

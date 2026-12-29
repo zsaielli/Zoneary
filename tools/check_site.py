@@ -23,12 +23,17 @@ Checks
  15. a page marked noindex is not listed in the sitemap (and need not be)
  16. no page carries test content (data-test-content) unless
      --allow-test-content is given; the production publish never gives it
+ 17. every sitemap entry has a real YYYY-MM-DD lastmod, and none carries
+     changefreq or priority, which Google and Bing ignore
+ 18. the homepage's latest-article link is the newest published feed entry,
+     with the same title
 
 Usage
   python tools/check_site.py [--site site] [--quiet] [--allow-test-content]
 """
 
 import argparse
+import datetime
 import json
 from xml.etree import ElementTree
 import os
@@ -288,6 +293,16 @@ def main():
         problems.append("sitemap.xml is missing")
     else:
         listed = set()
+        sm_text = open(sm, encoding="utf-8", errors="replace").read()
+        for entry in re.findall(r"<url>(.*?)</url>", sm_text, re.S):
+            loc = (LOC.findall(entry) or ["(no loc)"])[0]
+            stamp = re.search(r"<lastmod>([^<]*)</lastmod>", entry)
+            try:
+                datetime.datetime.strptime(stamp.group(1) if stamp else "", "%Y-%m-%d")
+            except ValueError:
+                problems.append("sitemap.xml: %s needs a lastmod date (tools/sitemap_dates.py)" % loc)
+            if "<changefreq" in entry or "<priority" in entry:
+                problems.append("sitemap.xml: %s carries changefreq or priority; remove them" % loc)
         for loc in LOC.findall(open(sm, encoding="utf-8", errors="replace").read()):
             p = urlparse(loc).path
             target = os.path.normpath(os.path.join(root, p.lstrip("/")))
@@ -314,6 +329,19 @@ def main():
                 ElementTree.parse(f)
             except ElementTree.ParseError as exc:
                 problems.append("%s: not well-formed XML (%s)" % (rel(f, root), exc))
+
+    # ---- homepage points at the newest published article ---------------------
+    feed = os.path.join(root, "insights", "feed.xml")
+    home = os.path.join(root, "index.html")
+    if os.path.isfile(feed) and os.path.isfile(home):
+        entries = [e for e in re.findall(r"<entry>.*?</entry>", open(feed, encoding="utf-8").read(), re.S)
+                   if "<!-- DRAFT ENTRY -->" not in e]
+        link = re.search(r'<a data-latest-article href="([^"]+)">(.*?)</a>', open(home, encoding="utf-8").read(), re.S)
+        if entries:
+            want = (re.search(r'<link rel="alternate"[^>]*href="https://zoneary\.com/([^"]+)"', entries[0]).group(1),
+                    plain(re.search(r"<title>(.*?)</title>", entries[0], re.S).group(1)))
+            if not link or (link.group(1), plain(link.group(2))) != want:
+                problems.append("index.html: the latest-article link should be %s (%s)" % want)
 
     # ---- test content never reaches production -------------------------------
     # Placeholder pages are marked <body data-test-content="true">. The publish

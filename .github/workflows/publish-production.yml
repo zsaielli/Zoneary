@@ -74,6 +74,12 @@ jobs:
       - name: Run website checks
         run: python tools/check_site.py --site site
 
+      # A warning, not a gate: whether a change is trivial is a person's call.
+      - name: Report pages whose sitemap date was not updated
+        run: |
+          python tools/sitemap_dates.py \
+            || echo "::warning::a changed page may need a new sitemap date - see 'Sitemap dates' in DEPLOYMENT.md"
+
       # The contact endpoint is server-side code going to a live host, so it is
       # gated like everything else. The suite uses a fake transport and sends no
       # mail; PHP is preinstalled on the runner, so there is nothing to set up.

@@ -6,7 +6,8 @@ Publication-day step for Zoneary Insights: turn approved draft pages into public
 
 For every page under site/insights/ that is still marked as a draft it removes the
 draft guards (banner, noindex, body marker), sets the publication date and adds the
-page to the sitemap; it also dates the draft feed entry. It refuses, changing
+page to the sitemap, and dates the Insights landing page and the homepage there
+because both show the new article; it also dates the draft feed entry. It refuses, changing
 nothing, while a page still has an empty image slot. It edits files only: it does
 not commit, push or publish. Run tools/check_site.py afterwards. See docs/insights.md.
 """
@@ -64,7 +65,10 @@ def main():
     smap = os.path.join(args.site, "sitemap.xml")
     text = open(smap, encoding="utf-8").read()
     lines = "".join("  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (u, iso) for u in locs if "<loc>%s</loc>" % u not in text)
-    out[smap] = text.replace("</urlset>", lines + "</urlset>")
+    text = text.replace("</urlset>", lines + "</urlset>")
+    for u in ("https://zoneary.com/", "https://zoneary.com/insights/"):
+        text = re.sub(r"(<loc>%s</loc><lastmod>)[^<]*" % re.escape(u), r"\g<1>" + iso, text)
+    out[smap] = text
 
     for path, text in out.items():
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
